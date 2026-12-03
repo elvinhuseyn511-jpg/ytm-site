@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy · YouTube AI Manager (personal)</title>
+  <meta name="description" content="Privacy Policy for YouTube AI Manager (personal), a read-only, single-owner YouTube statistics tool.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="./">YouTube AI Manager (personal)</a>
+      <nav>
+        <a href="./">Home</a>
+        <a href="privacy.html" aria-current="page">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <h1>Privacy Policy</h1>
+      <p class="meta">Effective date: 3 December 2026 · Last updated: 3 December 2026</p>
+
+      <p>This policy explains how <strong>YouTube AI Manager (personal)</strong> (“the application”) accesses, uses, stores and protects data from Google and YouTube.</p>
+
+      <div class="card">
+        <p><strong>In short:</strong> the application is used only by its developer, for YouTube channels they own. It has read-only access, runs only on the developer's own computer, has no server, and does not sell, share or advertise with any data.</p>
+      </div>
+
+      <h2>1. Who uses the application</h2>
+      <p>The application is a personal tool. Its only user is its developer (“the owner”), who signs in with their own Google account to manage their own YouTube channels. It is not offered to the public, and it rejects any channel that is not on the owner's configured list.</p>
+
+      <h2>2. Data the application accesses</h2>
+      <p>With the owner's permission, given on Google's own sign-in page, the application requests these read-only permissions:</p>
+      <table>
+        <tr><th>Permission (scope)</th><th>Data accessed</th></tr>
+        <tr>
+          <td><code>https://www.googleapis.com/auth/youtube.readonly</code></td>
+          <td>Details of the signed-in YouTube channel: channel ID, title, handle and statistics such as subscriber, view and video counts.</td>
+        </tr>
+        <tr>
+          <td><code>https://www.googleapis.com/auth/yt-analytics.readonly</code></td>
+          <td>YouTube Analytics reports for that channel, such as views, watch time and subscribers gained or lost. These are aggregated totals and do not identify individual viewers.</td>
+        </tr>
+      </table>
+      <p>In an optional troubleshooting mode, the application also asks for basic sign-in information (<code>openid</code> and <code>email</code>). It uses this only to show the owner which Google account was signed in. The email address is displayed once on screen and is not saved.</p>
+      <p>The application does <strong>not</strong> request permission to upload, edit, publish or delete videos, comments, playlists or channel settings, and it contains no code that does so.</p>
+
+      <h2>3. How the data is used</h2>
+      <ul>
+        <li>To confirm that each signed-in channel is exactly the channel the owner intended, by comparing YouTube channel IDs.</li>
+        <li>To show the owner their channels' statistics and analytics, so they can review performance and plan content.</li>
+      </ul>
+      <p>The data is not used for advertising, is not sold, and is not used to build profiles of any person.</p>
+
+      <h2>4. Where the data is stored and how it is protected</h2>
+      <ul>
+        <li><strong>No server.</strong> The application runs only on the owner's Windows computer. Data passes directly between that computer and Google's APIs over encrypted HTTPS connections.</li>
+        <li><strong>Sign-in tokens.</strong> The long-lived sign-in (refresh) token is stored only on that computer, outside any project or code folder, encrypted with Windows Data Protection (DPAPI) so that only the owner's Windows account can read it. Short-lived access tokens are kept in memory only. Tokens are never displayed, logged, uploaded or committed to any code repository.</li>
+        <li><strong>Passwords.</strong> Sign-in happens on Google's own page. The application never sees or stores a Google password or verification code.</li>
+        <li><strong>YouTube data.</strong> The application displays results on screen and does not write them to disk. The owner may copy summary figures into private planning notes on the same computer. Such notes are not published, and they are updated or deleted as the owner reviews them.</li>
+      </ul>
+
+      <h2>5. AI assistant</h2>
+      <p>The owner may run the application from an AI assistant on the same computer (Claude, by Anthropic). In that case, the results shown on screen, such as channel statistics, are processed by that assistant only to help the owner manage their own channels, under the assistant provider's terms. Sign-in tokens are never shown on screen, so they are never given to the assistant. The application does not use Google user data to develop, improve or train AI or machine-learning models.</p>
+
+      <h2>6. Sharing</h2>
+      <p>The application does not share, sell, rent or transfer Google or YouTube data to anyone, except as described in section 5, or where required by law.</p>
+
+      <h2>7. Google API Services User Data Policy</h2>
+      <p>The application's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+      <h2>8. YouTube API Services</h2>
+      <p>The application uses the YouTube API Services. By using it, you agree to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Google's handling of your data is described in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+
+      <h2>9. Retention, revoking access and deletion</h2>
+      <ul>
+        <li>A sign-in token is kept until the owner revokes it or deletes it.</li>
+        <li>Access can be revoked at any time on the Google security settings page: <a href="https://security.google.com/settings/security/permissions">security.google.com/settings/security/permissions</a> (also reachable from <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>).</li>
+        <li>The owner can also delete the stored token on their computer at any time, using the application's own revoke command or by deleting the token file.</li>
+        <li>After access is revoked, the application can no longer read any YouTube data.</li>
+      </ul>
+
+      <h2>10. This website</h2>
+      <p>This website is a static page hosted on GitHub Pages. It sets no cookies and uses no analytics or tracking. GitHub may process technical data such as IP addresses to serve the page; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</p>
+
+      <h2>11. Children</h2>
+      <p>The application is not directed at children and does not collect personal information from anyone other than the owner. YouTube Analytics data is aggregated and does not identify individual viewers of any channel.</p>
+
+      <h2>12. Changes to this policy</h2>
+      <p>If the application's permissions or data handling change, for example if write access is ever added, this policy will be updated before the change takes effect, and the “Last updated” date above will change.</p>
+
+      <h2 id="contact">13. Contact</h2>
+      <p>Questions about this policy can be sent to the developer through <a id="contact-link" href="./">the GitHub account that publishes this website</a>.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a href="./">Home</a> · Not affiliated with or endorsed by YouTube or Google.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var m = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+      var a = document.getElementById('contact-link');
+      if (m && a) { a.href = 'https://github.com/' + m[1]; a.textContent = 'GitHub (github.com/' + m[1] + ')'; }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube AI Manager (personal)</title>
+  <meta name="description" content="A private, single-owner tool that reads statistics and analytics for the owner's own YouTube channels using read-only Google permissions.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="./">YouTube AI Manager (personal)</a>
+      <nav>
+        <a href="./" aria-current="page">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <h1>YouTube AI Manager (personal)</h1>
+      <p class="lead">A private tool that one channel owner runs on their own Windows computer to check the statistics and analytics of their own YouTube channels.</p>
+
+      <div class="card">
+        <p><strong>This is not a public service.</strong> There is no sign-up, no hosted server and no other users. The application is used only by its developer, for YouTube channels they own.</p>
+      </div>
+
+      <h2>What it does</h2>
+      <ul>
+        <li>Confirms that each connected channel is the exact channel the owner intended, by comparing YouTube channel IDs.</li>
+        <li>Reads basic channel information and public statistics (for example title, subscriber count and video count).</li>
+        <li>Reads channel analytics totals, such as views, watch time and subscriber changes, so the owner can review performance and plan content.</li>
+      </ul>
+
+      <h2>Permissions it uses</h2>
+      <p>The application asks Google only for <strong>read-only</strong> access:</p>
+      <table>
+        <tr><th>Permission</th><th>Why</th></tr>
+        <tr><td><code>youtube.readonly</code></td><td>View the owner's YouTube channel details and statistics</td></tr>
+        <tr><td><code>yt-analytics.readonly</code></td><td>View YouTube Analytics reports for the owner's channels</td></tr>
+      </table>
+      <p>It cannot upload, edit, publish or delete videos, comments or channel settings.</p>
+
+      <h2>How your data is handled</h2>
+      <ul>
+        <li>The application runs entirely on the owner's computer. It has no server and no database.</li>
+        <li>Google sign-in happens on Google's own page. The application never sees a password.</li>
+        <li>The sign-in token is stored only on that computer, encrypted with Windows data protection.</li>
+        <li>YouTube data is shown on screen and is not sold, shared or used for advertising.</li>
+      </ul>
+      <p>Full details are in the <a href="privacy.html">Privacy Policy</a>.</p>
+
+      <h2>Independence</h2>
+      <p>This is an independent personal project. It is not made, endorsed or sponsored by YouTube or Google. It uses the YouTube API Services, and its use of them is subject to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a href="privacy.html">Privacy Policy</a> · Contact: <a id="contact" href="privacy.html#contact">see the Privacy Policy</a>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var m = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+      var a = document.getElementById('contact');
+      if (m && a) { a.href = 'https://github.com/' + m[1]; a.textContent = 'github.com/' + m[1]; }
+    })();
+  </script>
+</body>
+</html>
