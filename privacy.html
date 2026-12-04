@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy · YouTube AI Manager (personal)</title>
-  <meta name="description" content="Privacy Policy for YouTube AI Manager (personal), a read-only, single-owner YouTube statistics tool.">
+  <meta name="description" content="Privacy Policy for YouTube AI Manager (personal), a single-owner YouTube statistics and private-upload tool.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -21,19 +21,19 @@
   <main>
     <div class="wrap">
       <h1>Privacy Policy</h1>
-      <p class="meta">Effective date: 3 December 2026 · Last updated: 3 December 2026</p>
+      <p class="meta">Effective date: 3 December 2026 · Last updated: 4 December 2026 (added the optional, owner-approved upload permission)</p>
 
       <p>This policy explains how <strong>YouTube AI Manager (personal)</strong> (“the application”) accesses, uses, stores and protects data from Google and YouTube.</p>
 
       <div class="card">
-        <p><strong>In short:</strong> the application is used only by its developer, for YouTube channels they own. It has read-only access, runs only on the developer's own computer, has no server, and does not sell, share or advertise with any data.</p>
+        <p><strong>In short:</strong> the application is used only by its developer, for YouTube channels they own. It reads statistics with read-only access. If the owner enables it for a channel, it can also upload videos the owner has approved, always as <strong>private</strong>. It cannot edit or delete videos. It runs only on the developer's own computer, has no server, and does not sell, share or advertise with any data.</p>
       </div>
 
       <h2>1. Who uses the application</h2>
       <p>The application is a personal tool. Its only user is its developer (“the owner”), who signs in with their own Google account to manage their own YouTube channels. It is not offered to the public, and it rejects any channel that is not on the owner's configured list.</p>
 
       <h2>2. Data the application accesses</h2>
-      <p>With the owner's permission, given on Google's own sign-in page, the application requests these read-only permissions:</p>
+      <p>With the owner's permission, given on Google's own sign-in page, the application requests these permissions:</p>
       <table>
         <tr><th>Permission (scope)</th><th>Data accessed</th></tr>
         <tr>
@@ -44,23 +44,36 @@
           <td><code>https://www.googleapis.com/auth/yt-analytics.readonly</code></td>
           <td>YouTube Analytics reports for that channel, such as views, watch time and subscribers gained or lost. These are aggregated totals and do not identify individual viewers.</td>
         </tr>
+        <tr>
+          <td><code>https://www.googleapis.com/auth/youtube.upload</code><br><em>(optional: requested only after the owner decides to enable uploads for a specific channel)</em></td>
+          <td>Lets the application upload a new video to that channel. The application sends the video file and the title, description, tags, category, audience (“made for kids”) setting and content disclosures that the owner approved. It then reads back the new video's ID and status to confirm it.</td>
+        </tr>
       </table>
+      <p>Read-only access and upload access are separate permissions with separate sign-in tokens, so upload access can be removed without affecting read-only access.</p>
       <p>In an optional troubleshooting mode, the application also asks for basic sign-in information (<code>openid</code> and <code>email</code>). It uses this only to show the owner which Google account was signed in. The email address is displayed once on screen and is not saved.</p>
-      <p>The application does <strong>not</strong> request permission to upload, edit, publish or delete videos, comments, playlists or channel settings, and it contains no code that does so.</p>
+      <p>The application does <strong>not</strong> request permission to edit or delete videos, comments, playlists or channel settings, and it contains no code that does so. Uploads follow these rules, which are enforced in the application's code:</p>
+      <ul>
+        <li>Every upload is sent as <strong>private</strong>. A video becomes public only if the owner publishes it in YouTube Studio, or if the owner separately approved a scheduled publication time for that video before it was uploaded.</li>
+        <li>Before every upload, the application confirms that the signed-in channel's ID exactly matches the intended channel. If it does not match, nothing is uploaded.</li>
+        <li>Each upload needs the owner's recorded approval for that specific video, and the owner must confirm it in person on their own computer.</li>
+        <li>Nothing is uploaded or published automatically.</li>
+      </ul>
 
       <h2>3. How the data is used</h2>
       <ul>
         <li>To confirm that each signed-in channel is exactly the channel the owner intended, by comparing YouTube channel IDs.</li>
         <li>To show the owner their channels' statistics and analytics, so they can review performance and plan content.</li>
+        <li>If upload access is enabled: to upload videos the owner approved to the correct channel, and to confirm afterwards that each one arrived as private with the intended settings.</li>
       </ul>
       <p>The data is not used for advertising, is not sold, and is not used to build profiles of any person.</p>
 
       <h2>4. Where the data is stored and how it is protected</h2>
       <ul>
         <li><strong>No server.</strong> The application runs only on the owner's Windows computer. Data passes directly between that computer and Google's APIs over encrypted HTTPS connections.</li>
-        <li><strong>Sign-in tokens.</strong> The long-lived sign-in (refresh) token is stored only on that computer, outside any project or code folder, encrypted with Windows Data Protection (DPAPI) so that only the owner's Windows account can read it. Short-lived access tokens are kept in memory only. Tokens are never displayed, logged, uploaded or committed to any code repository.</li>
+        <li><strong>Sign-in tokens.</strong> Each long-lived sign-in (refresh) token, read-only or upload, is stored only on that computer, outside any project or code folder, encrypted with Windows Data Protection (DPAPI) so that only the owner's Windows account can read it. Short-lived access tokens are kept in memory only. Tokens are never displayed, logged, uploaded or committed to any code repository.</li>
         <li><strong>Passwords.</strong> Sign-in happens on Google's own page. The application never sees or stores a Google password or verification code.</li>
         <li><strong>YouTube data.</strong> The application displays results on screen and does not write them to disk. The owner may copy summary figures into private planning notes on the same computer. Such notes are not published, and they are updated or deleted as the owner reviews them.</li>
+        <li><strong>Uploads.</strong> Video files and their details are read from the owner's own computer and sent only to YouTube. After each upload, the application keeps a short local record on that computer: the video ID and link, the channel ID, the visibility, the upload time and the owner's approval. It contains no viewer data and no tokens.</li>
       </ul>
 
       <h2>5. AI assistant</h2>
@@ -80,7 +93,9 @@
         <li>A sign-in token is kept until the owner revokes it or deletes it.</li>
         <li>Access can be revoked at any time on the Google security settings page: <a href="https://security.google.com/settings/security/permissions">security.google.com/settings/security/permissions</a> (also reachable from <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>).</li>
         <li>The owner can also delete the stored token on their computer at any time, using the application's own revoke command or by deleting the token file.</li>
-        <li>After access is revoked, the application can no longer read any YouTube data.</li>
+        <li>Upload access can be removed on its own by deleting the channel's upload token on the owner's computer. After that, the application can no longer upload to that channel, and read-only access keeps working.</li>
+        <li>After access is revoked at Google, the application can no longer read any YouTube data or upload anything.</li>
+        <li>Videos the application uploaded belong to the owner's channel. They stay there until the owner manages or deletes them in YouTube Studio, because the application cannot delete videos.</li>
       </ul>
 
       <h2>10. This website</h2>
@@ -90,7 +105,7 @@
       <p>The application is not directed at children and does not collect personal information from anyone other than the owner. YouTube Analytics data is aggregated and does not identify individual viewers of any channel.</p>
 
       <h2>12. Changes to this policy</h2>
-      <p>If the application's permissions or data handling change, for example if write access is ever added, this policy will be updated before the change takes effect, and the “Last updated” date above will change.</p>
+      <p>If the application's permissions or data handling change, for example if permission to edit videos is ever added, this policy will be updated before the change takes effect, and the “Last updated” date above will change.</p>
 
       <h2 id="contact">13. Contact</h2>
       <p>Questions about this policy can be sent to the developer through <a id="contact-link" href="./">the GitHub account that publishes this website</a>.</p>

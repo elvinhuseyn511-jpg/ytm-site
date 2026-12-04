@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>YouTube AI Manager (personal)</title>
-  <meta name="description" content="A private, single-owner tool that reads statistics and analytics for the owner's own YouTube channels using read-only Google permissions.">
+  <meta name="description" content="A private, single-owner tool that reads statistics and analytics for the owner's own YouTube channels and can upload owner-approved videos as private.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -21,7 +21,7 @@
   <main>
     <div class="wrap">
       <h1>YouTube AI Manager (personal)</h1>
-      <p class="lead">A private tool that one channel owner runs on their own Windows computer to check the statistics and analytics of their own YouTube channels.</p>
+      <p class="lead">A private tool that one channel owner runs on their own Windows computer to check the statistics and analytics of their own YouTube channels, and to upload videos they have approved as private.</p>
 
       <div class="card">
         <p><strong>This is not a public service.</strong> There is no sign-up, no hosted server and no other users. The application is used only by its developer, for YouTube channels they own.</p>
@@ -32,22 +32,24 @@
         <li>Confirms that each connected channel is the exact channel the owner intended, by comparing YouTube channel IDs.</li>
         <li>Reads basic channel information and public statistics (for example title, subscriber count and video count).</li>
         <li>Reads channel analytics totals, such as views, watch time and subscriber changes, so the owner can review performance and plan content.</li>
+        <li>Optional, per channel: uploads a finished video the owner has approved, always as <strong>private</strong>, after checking that the channel ID is exactly right.</li>
       </ul>
 
       <h2>Permissions it uses</h2>
-      <p>The application asks Google only for <strong>read-only</strong> access:</p>
       <table>
         <tr><th>Permission</th><th>Why</th></tr>
         <tr><td><code>youtube.readonly</code></td><td>View the owner's YouTube channel details and statistics</td></tr>
         <tr><td><code>yt-analytics.readonly</code></td><td>View YouTube Analytics reports for the owner's channels</td></tr>
+        <tr><td><code>youtube.upload</code> (optional)</td><td>Upload owner-approved videos as private. It is requested separately, only for channels where the owner enables uploads.</td></tr>
       </table>
-      <p>It cannot upload, edit, publish or delete videos, comments or channel settings.</p>
+      <p>It cannot edit or delete videos, comments or channel settings. A video goes public only when the owner publishes it in YouTube Studio, or at a publication time the owner approved for that video. Nothing is published automatically.</p>
 
       <h2>How your data is handled</h2>
       <ul>
         <li>The application runs entirely on the owner's computer. It has no server and no database.</li>
         <li>Google sign-in happens on Google's own page. The application never sees a password.</li>
-        <li>The sign-in token is stored only on that computer, encrypted with Windows data protection.</li>
+        <li>Sign-in tokens are stored only on that computer, encrypted with Windows data protection. Read-only and upload access use separate tokens.</li>
+        <li>Video files are sent only from the owner's computer to YouTube.</li>
         <li>YouTube data is shown on screen and is not sold, shared or used for advertising.</li>
       </ul>
       <p>Full details are in the <a href="privacy.html">Privacy Policy</a>.</p>
